@@ -9,11 +9,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
 
 :root{
     --red:#ff1744;
@@ -26,9 +22,7 @@
     --line:rgba(255,23,68,.20);
 }
 
-html{
-    scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth;}
 
 body{
     background:#030303;
@@ -37,1175 +31,203 @@ body{
     overflow-x:hidden;
 }
 
-/* =========================
-   BACKGROUND
-========================= */
-
+/* BACKGROUND */
 .bg-grid{
-    position:fixed;
-    inset:0;
-    z-index:-10;
-    pointer-events:none;
-
+    position:fixed;inset:0;z-index:-10;pointer-events:none;
     background-image:
         linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
         linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
-
     background-size:55px 55px;
-
-    mask-image:linear-gradient(
-        to bottom,
-        black,
-        transparent 90%
-    );
+    mask-image:linear-gradient(to bottom,black,transparent 90%);
 }
+.glow{position:fixed;width:450px;height:450px;border-radius:50%;background:var(--red);filter:blur(180px);opacity:.07;pointer-events:none;z-index:-5;}
+.glow.one{top:-220px;left:-180px;}
+.glow.two{top:45%;right:-250px;}
+.glow.three{bottom:-250px;left:25%;}
 
-.glow{
-    position:fixed;
-    width:450px;
-    height:450px;
-    border-radius:50%;
-    background:var(--red);
-    filter:blur(180px);
-    opacity:.07;
-    pointer-events:none;
-    z-index:-5;
-}
-
-.glow.one{
-    top:-220px;
-    left:-180px;
-}
-
-.glow.two{
-    top:45%;
-    right:-250px;
-}
-
-.glow.three{
-    bottom:-250px;
-    left:25%;
-}
-
-/* =========================
-   HEADER
-========================= */
-
+/* HEADER */
 header{
-    position:fixed;
-    top:0;
-    left:0;
-    right:0;
-    height:76px;
-
-    z-index:1000;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
+    position:fixed;top:0;left:0;right:0;height:76px;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
     padding:0 6%;
-
     background:rgba(3,3,3,.72);
     backdrop-filter:blur(25px);
-
     border-bottom:1px solid rgba(255,255,255,.06);
 }
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
+.brand{display:flex;align-items:center;gap:12px;}
 .logo{
-    width:43px;
-    height:43px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:12px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #ff1744,
-            #78001d
-        );
-
-    font-size:19px;
-    font-weight:900;
-
-    box-shadow:
-        0 0 30px rgba(255,23,68,.3);
+    width:43px;height:43px;display:flex;align-items:center;justify-content:center;
+    border-radius:12px;background:linear-gradient(145deg,#ff1744,#78001d);
+    font-size:19px;font-weight:900;box-shadow:0 0 30px rgba(255,23,68,.3);
 }
+.brand-name{font-size:13px;font-weight:800;letter-spacing:1.5px;}
+.brand-name span{color:var(--red);}
+.nav{display:flex;align-items:center;gap:5px;}
+.nav a{color:#888;text-decoration:none;font-size:10px;font-weight:700;padding:10px 13px;border-radius:20px;transition:.3s;}
+.nav a:hover{color:white;background:rgba(255,23,68,.1);}
+.main-btn{border:1px solid rgba(255,23,68,.35);color:white!important;}
 
-.brand-name{
-    font-size:13px;
-    font-weight:800;
-    letter-spacing:1.5px;
-}
-
-.brand-name span{
-    color:var(--red);
-}
-
-.nav{
-    display:flex;
-    align-items:center;
-    gap:5px;
-}
-
-.nav a{
-    color:#888;
-    text-decoration:none;
-
-    font-size:10px;
-    font-weight:700;
-
-    padding:10px 13px;
-
-    border-radius:20px;
-
-    transition:.3s;
-}
-
-.nav a:hover{
-    color:white;
-    background:rgba(255,23,68,.1);
-}
-
-.main-btn{
-    border:1px solid rgba(255,23,68,.35);
-    color:white!important;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero{
-    min-height:800px;
-
-    display:flex;
-    align-items:center;
-
-    position:relative;
-
-    padding:140px 7% 80px;
-
-    overflow:hidden;
-}
-
+/* HERO */
+.hero{min-height:800px;display:flex;align-items:center;position:relative;padding:140px 7% 80px;overflow:hidden;}
 .hero::before{
-    content:"";
-
-    position:absolute;
-
-    width:700px;
-    height:700px;
-
-    right:-320px;
-    top:50px;
-
-    border-radius:50%;
-
+    content:"";position:absolute;width:700px;height:700px;right:-320px;top:50px;border-radius:50%;
     border:1px solid rgba(255,23,68,.09);
-
-    box-shadow:
-        0 0 0 80px rgba(255,23,68,.015),
-        0 0 0 160px rgba(255,23,68,.008);
+    box-shadow:0 0 0 80px rgba(255,23,68,.015),0 0 0 160px rgba(255,23,68,.008);
 }
-
 .hero::after{
-    content:"";
-
-    position:absolute;
-
-    width:1px;
-    height:430px;
-
-    right:18%;
-    top:180px;
-
-    background:
-        linear-gradient(
-            transparent,
-            rgba(255,23,68,.35),
-            transparent
-        );
+    content:"";position:absolute;width:1px;height:430px;right:18%;top:180px;
+    background:linear-gradient(transparent,rgba(255,23,68,.35),transparent);
 }
+.hero-content{width:100%;max-width:1250px;margin:auto;position:relative;z-index:2;}
+.hero-small{display:flex;align-items:center;gap:12px;margin-bottom:30px;color:#ff6680;font-size:10px;font-weight:800;letter-spacing:4px;}
+.hero-line{width:45px;height:1px;background:var(--red);box-shadow:0 0 12px var(--red);}
+.hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(70px,13vw,175px);line-height:.8;letter-spacing:-10px;font-weight:700;}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.25);}
+.hero h1 .red{color:var(--red);text-shadow:0 0 40px rgba(255,23,68,.2);}
+.hero-bottom{margin-top:48px;display:flex;align-items:flex-end;justify-content:space-between;max-width:900px;}
+.hero-description{max-width:520px;color:#7d7d7d;font-size:13px;line-height:1.9;}
+.hero-number{color:#333;font-size:11px;font-weight:800;letter-spacing:3px;}
 
-.hero-content{
-    width:100%;
-    max-width:1250px;
-    margin:auto;
+/* GENERAL */
+.container{width:88%;max-width:1250px;margin:auto;}
+.section{padding:90px 0;}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:35px;}
+.section-label{color:var(--red);font-size:10px;font-weight:800;letter-spacing:4px;}
+.section-title{margin-top:10px;font-family:"Space Grotesk",sans-serif;font-size:39px;letter-spacing:-1.5px;}
+.section-number{color:#202024;font-size:43px;font-weight:900;}
 
-    position:relative;
-    z-index:2;
-}
-
-.hero-small{
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    margin-bottom:30px;
-
-    color:#ff6680;
-
-    font-size:10px;
-    font-weight:800;
-
-    letter-spacing:4px;
-}
-
-.hero-line{
-    width:45px;
-    height:1px;
-
-    background:var(--red);
-
-    box-shadow:
-        0 0 12px var(--red);
-}
-
-.hero h1{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:clamp(70px,13vw,175px);
-
-    line-height:.8;
-
-    letter-spacing:-10px;
-
-    font-weight:700;
-}
-
-.hero h1 .outline{
-    color:transparent;
-
-    -webkit-text-stroke:
-        1px rgba(255,255,255,.25);
-}
-
-.hero h1 .red{
-    color:var(--red);
-
-    text-shadow:
-        0 0 40px rgba(255,23,68,.2);
-}
-
-.hero-bottom{
-    margin-top:48px;
-
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-
-    max-width:900px;
-}
-
-.hero-description{
-    max-width:520px;
-
-    color:#7d7d7d;
-
-    font-size:13px;
-
-    line-height:1.9;
-}
-
-.hero-number{
-    color:#333;
-
-    font-size:11px;
-    font-weight:800;
-
-    letter-spacing:3px;
-}
-
-/* =========================
-   GENERAL
-========================= */
-
-.container{
-    width:88%;
-    max-width:1250px;
-    margin:auto;
-}
-
-.section{
-    padding:90px 0;
-}
-
-.section-head{
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-
-    margin-bottom:35px;
-}
-
-.section-label{
-    color:var(--red);
-
-    font-size:10px;
-    font-weight:800;
-
-    letter-spacing:4px;
-}
-
-.section-title{
-    margin-top:10px;
-
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:39px;
-
-    letter-spacing:-1.5px;
-}
-
-.section-number{
-    color:#202024;
-
-    font-size:43px;
-    font-weight:900;
-}
-
-/* =========================
-   ABOUT
-========================= */
-
-.about-grid{
-    display:grid;
-    grid-template-columns:1.15fr .85fr;
-    gap:20px;
-}
-
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;}
 .about-card{
-    min-height:390px;
-
-    position:relative;
-
-    padding:45px;
-
-    overflow:hidden;
-
-    border-radius:30px;
-
+    min-height:390px;position:relative;padding:45px;overflow:hidden;border-radius:30px;
     border:1px solid var(--line);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.045),
-            rgba(255,255,255,.008)
-        );
-
-    box-shadow:
-        0 25px 70px rgba(0,0,0,.45);
+    background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+    box-shadow:0 25px 70px rgba(0,0,0,.45);
 }
-
-.about-card::after{
-    content:"SFI";
-
-    position:absolute;
-
-    right:-45px;
-    bottom:-80px;
-
-    color:rgba(255,23,68,.025);
-
-    font-size:250px;
-    font-weight:900;
-}
-
-.about-card h3{
-    position:relative;
-    z-index:2;
-
-    font-size:25px;
-    font-weight:800;
-
-    margin-bottom:20px;
-}
-
-.about-card p{
-    position:relative;
-    z-index:2;
-
-    max-width:650px;
-
-    color:#828282;
-
-    font-size:13px;
-
-    line-height:2;
-}
-
-.about-tags{
-    position:absolute;
-
-    left:45px;
-    bottom:40px;
-
-    display:flex;
-    gap:10px;
-}
-
-.tag{
-    padding:10px 14px;
-
-    border-radius:10px;
-
-    background:rgba(255,23,68,.04);
-
-    border:1px solid rgba(255,23,68,.16);
-
-    color:#777;
-
-    font-size:9px;
-    font-weight:700;
-
-    letter-spacing:1px;
-}
-
+.about-card::after{content:"SFI";position:absolute;right:-45px;bottom:-80px;color:rgba(255,23,68,.025);font-size:250px;font-weight:900;}
+.about-card h3{position:relative;z-index:2;font-size:25px;font-weight:800;margin-bottom:20px;}
+.about-card p{position:relative;z-index:2;max-width:650px;color:#828282;font-size:13px;line-height:2;white-space:pre-line;padding-bottom:60px;}
+.about-tags{position:absolute;left:45px;bottom:40px;display:flex;gap:10px;}
+.tag{padding:10px 14px;border-radius:10px;background:rgba(255,23,68,.04);border:1px solid rgba(255,23,68,.16);color:#777;font-size:9px;font-weight:700;letter-spacing:1px;}
 .about-image{
-    min-height:390px;
-
-    position:relative;
-
-    overflow:hidden;
-
-    border-radius:30px;
-
-    border:1px solid var(--line);
-
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(255,23,68,.14),
-            transparent 45%
-        ),
-        #080809;
+    min-height:390px;position:relative;overflow:hidden;border-radius:30px;border:1px solid var(--line);
+    background:radial-gradient(circle at center,rgba(255,23,68,.14),transparent 45%),#080809;
 }
+.about-image::before{content:"";position:absolute;inset:20px;border:1px solid rgba(255,23,68,.12);border-radius:22px;}
+.about-image img{width:100%;height:100%;object-fit:cover;display:none;}
+.about-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#3b3b3b;font-size:10px;font-weight:800;letter-spacing:5px;}
 
-.about-image::before{
-    content:"";
-
-    position:absolute;
-    inset:20px;
-
-    border:1px solid rgba(255,23,68,.12);
-
-    border-radius:22px;
-}
-
-.about-image img{
-    width:100%;
-    height:100%;
-
-    object-fit:cover;
-
-    display:none;
-}
-
-.about-placeholder{
-    position:absolute;
-    inset:0;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    color:#3b3b3b;
-
-    font-size:10px;
-    font-weight:800;
-
-    letter-spacing:5px;
-}
-
-/* =========================
-   MEMBERS
-========================= */
-
-.members-grid{
-    display:grid;
-
-    grid-template-columns:
-        repeat(4,1fr);
-
-    gap:16px;
-}
-
+/* MEMBERS */
+.members-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
 .member{
-    min-height:290px;
-
-    position:relative;
-
-    padding:20px;
-
-    overflow:hidden;
-
-    border-radius:25px;
-
+    min-height:290px;position:relative;padding:20px;overflow:hidden;border-radius:25px;
     border:1px solid var(--line);
-
-    background:
-        linear-gradient(
-            160deg,
-            rgba(255,255,255,.035),
-            rgba(255,255,255,.008)
-        );
-
+    background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
     transition:.4s;
 }
+.member:hover{transform:translateY(-8px);border-color:rgba(255,23,68,.55);box-shadow:0 25px 60px rgba(0,0,0,.55),0 0 35px rgba(255,23,68,.11);}
+.member::after{content:"";position:absolute;width:140px;height:140px;right:-70px;bottom:-70px;border-radius:50%;background:var(--red);filter:blur(65px);opacity:.08;}
+.member-photo{width:100%;height:190px;overflow:hidden;border-radius:18px;border:1px solid rgba(255,255,255,.06);background:#111;}
+.member-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#333;font-size:9px;letter-spacing:3px;}
+.member-info{padding-top:17px;}
+.member-name{font-size:14px;font-weight:800;}
+.member-position{margin-top:5px;color:var(--red);font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;}
+.member-course{margin-top:6px;color:#666;font-size:10px;}
 
-.member:hover{
-    transform:translateY(-8px);
-
-    border-color:
-        rgba(255,23,68,.55);
-
-    box-shadow:
-        0 25px 60px rgba(0,0,0,.55),
-        0 0 35px rgba(255,23,68,.11);
-}
-
-.member::after{
-    content:"";
-
-    position:absolute;
-
-    width:140px;
-    height:140px;
-
-    right:-70px;
-    bottom:-70px;
-
-    border-radius:50%;
-
-    background:var(--red);
-
-    filter:blur(65px);
-
-    opacity:.08;
-}
-
-.member-photo{
-    width:100%;
-    height:190px;
-
-    overflow:hidden;
-
-    border-radius:18px;
-
-    border:1px solid rgba(255,255,255,.06);
-
-    background:#111;
-}
-
-.member-photo img{
-    width:100%;
-    height:100%;
-
-    object-fit:cover;
-
-    display:none;
-}
-
-.photo-placeholder{
-    width:100%;
-    height:100%;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    color:#333;
-
-    font-size:9px;
-
-    letter-spacing:3px;
-}
-
-.member-info{
-    padding-top:17px;
-}
-
-.member-name{
-    font-size:14px;
-    font-weight:800;
-}
-
-.member-position{
-    margin-top:5px;
-
-    color:var(--red);
-
-    font-size:9px;
-    font-weight:800;
-
-    letter-spacing:2px;
-}
-
-/* =========================
-   ACTIVITIES
-========================= */
-
-.activities{
-    display:grid;
-
-    grid-template-columns:
-        repeat(2,1fr);
-
-    gap:18px;
-}
-
+/* ACTIVITIES */
+.activities{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .activity{
-    min-height:245px;
-
-    position:relative;
-
-    padding:32px;
-
-    overflow:hidden;
-
-    border-radius:27px;
-
-    border:1px solid var(--line);
-
-    background:#0a0a0c;
-
-    transition:.4s;
+    min-height:245px;position:relative;padding:32px;overflow:hidden;border-radius:27px;
+    border:1px solid var(--line);background:#0a0a0c;transition:.4s;
 }
+.activity:hover{transform:translateY(-6px);border-color:rgba(255,23,68,.55);box-shadow:0 25px 60px rgba(0,0,0,.55),0 0 35px rgba(255,23,68,.10);}
+.activity::before{content:"";position:absolute;width:260px;height:260px;right:-140px;top:-140px;border-radius:50%;border:1px solid rgba(255,23,68,.12);}
+.activity-date{color:var(--red);font-size:9px;font-weight:800;letter-spacing:2px;}
+.activity h3{margin-top:25px;font-size:21px;position:relative;z-index:2;}
+.activity p{margin-top:10px;max-width:550px;color:#777;font-size:12px;line-height:1.8;position:relative;z-index:2;}
+.activity-link{display:inline-block;margin-top:16px;color:var(--red);font-size:10px;font-weight:800;letter-spacing:1.5px;text-decoration:none;position:relative;z-index:2;}
+.activity-link:hover{text-decoration:underline;}
+.activity-number{position:absolute;right:25px;bottom:15px;color:#18181b;font-size:70px;font-weight:900;}
 
-.activity:hover{
-    transform:translateY(-6px);
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:100px;gap:13px;}
+.gallery-item{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:#0a0a0c;transition:.4s;cursor:pointer;}
+.gallery-item:nth-child(1){grid-column:span 6;grid-row:span 3;}
+.gallery-item:nth-child(2),.gallery-item:nth-child(3),.gallery-item:nth-child(4),.gallery-item:nth-child(5){grid-column:span 3;grid-row:span 2;}
+.gallery-item:nth-child(n+6){grid-column:span 3;grid-row:span 2;}
+.gallery-item:hover{transform:scale(.985);border-color:rgba(255,23,68,.65);box-shadow:0 0 35px rgba(255,23,68,.15);}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s;}
+.gallery-item:hover img{transform:scale(1.05);}
 
-    border-color:
-        rgba(255,23,68,.55);
-
-    box-shadow:
-        0 25px 60px rgba(0,0,0,.55),
-        0 0 35px rgba(255,23,68,.10);
-}
-
-.activity::before{
-    content:"";
-
-    position:absolute;
-
-    width:260px;
-    height:260px;
-
-    right:-140px;
-    top:-140px;
-
-    border-radius:50%;
-
-    border:1px solid rgba(255,23,68,.12);
-}
-
-.activity-date{
-    color:var(--red);
-
-    font-size:9px;
-    font-weight:800;
-
-    letter-spacing:2px;
-}
-
-.activity h3{
-    margin-top:25px;
-
-    font-size:21px;
-}
-
-.activity p{
-    margin-top:10px;
-
-    max-width:550px;
-
-    color:#777;
-
-    font-size:12px;
-
-    line-height:1.8;
-}
-
-.activity-number{
-    position:absolute;
-
-    right:25px;
-    bottom:15px;
-
-    color:#18181b;
-
-    font-size:70px;
-    font-weight:900;
-}
-
-/* =========================
-   GALLERY
-========================= */
-
-.gallery{
-    display:grid;
-
-    grid-template-columns:
-        repeat(12,1fr);
-
-    grid-auto-rows:100px;
-
-    gap:13px;
-}
-
-.gallery-item{
-    position:relative;
-
-    overflow:hidden;
-
-    border-radius:20px;
-
-    border:1px solid var(--line);
-
-    background:#0a0a0c;
-
-    transition:.4s;
-
-    cursor:pointer;
-}
-
-.gallery-item:nth-child(1){
-    grid-column:span 6;
-    grid-row:span 3;
-}
-
-.gallery-item:nth-child(2),
-.gallery-item:nth-child(3),
-.gallery-item:nth-child(4),
-.gallery-item:nth-child(5){
-    grid-column:span 3;
-    grid-row:span 2;
-}
-
-.gallery-item:nth-child(n+6){
-    grid-column:span 3;
-    grid-row:span 2;
-}
-
-.gallery-item:hover{
-    transform:scale(.985);
-
-    border-color:
-        rgba(255,23,68,.65);
-
-    box-shadow:
-        0 0 35px rgba(255,23,68,.15);
-}
-
-.gallery-item img{
-    width:100%;
-    height:100%;
-
-    object-fit:cover;
-
-    display:none;
-
-    transition:.5s;
-}
-
-.gallery-item:hover img{
-    transform:scale(1.05);
-}
-
-.gallery-placeholder{
-    position:absolute;
-    inset:0;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    color:#333;
-
-    font-size:9px;
-
-    letter-spacing:3px;
-}
-
-/* =========================
-   MAGAZINE
-========================= */
-
+/* MAGAZINE */
 .magazine{
-    min-height:310px;
-
-    position:relative;
-
-    padding:55px;
-
-    overflow:hidden;
-
-    border-radius:32px;
-
+    min-height:310px;position:relative;padding:55px;overflow:hidden;border-radius:32px;
     border:1px solid rgba(255,23,68,.28);
-
-    background:
-        linear-gradient(
-            110deg,
-            rgba(255,23,68,.12),
-            rgba(255,23,68,.025) 45%,
-            rgba(255,255,255,.008)
-        );
-
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.45);
+    background:linear-gradient(110deg,rgba(255,23,68,.12),rgba(255,23,68,.025) 45%,rgba(255,255,255,.008));
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
 }
-
-.magazine::before{
-    content:"MAGAZINE";
-
-    position:absolute;
-
-    right:-35px;
-    bottom:-60px;
-
-    color:rgba(255,255,255,.025);
-
-    font-size:130px;
-    font-weight:900;
-}
-
-.magazine-label{
-    color:var(--red);
-
-    font-size:9px;
-    font-weight:800;
-
-    letter-spacing:4px;
-}
-
-.magazine h2{
-    margin-top:14px;
-
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:43px;
-
-    letter-spacing:-2px;
-}
-
-.magazine p{
-    max-width:550px;
-
-    margin-top:12px;
-
-    color:#777;
-
-    font-size:12px;
-
-    line-height:1.8;
-}
-
+.magazine::before{content:"MAGAZINE";position:absolute;right:-35px;bottom:-60px;color:rgba(255,255,255,.025);font-size:130px;font-weight:900;}
+.magazine-label{color:var(--red);font-size:9px;font-weight:800;letter-spacing:4px;}
+.magazine h2{margin-top:14px;font-family:"Space Grotesk",sans-serif;font-size:43px;letter-spacing:-2px;}
+.magazine p{max-width:550px;margin-top:12px;color:#777;font-size:12px;line-height:1.8;}
 .magazine-btn{
-    display:inline-flex;
+    display:inline-flex;margin-top:27px;padding:13px 23px;border-radius:30px;background:var(--red);color:white;
+    text-decoration:none;font-size:10px;font-weight:800;letter-spacing:1px;box-shadow:0 0 30px rgba(255,23,68,.25);transition:.3s;
+}
+.magazine-btn:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(255,23,68,.45);}
 
-    margin-top:27px;
-
-    padding:13px 23px;
-
-    border-radius:30px;
-
-    background:var(--red);
-
-    color:white;
-
-    text-decoration:none;
-
-    font-size:10px;
-    font-weight:800;
-
-    letter-spacing:1px;
-
-    box-shadow:
-        0 0 30px rgba(255,23,68,.25);
-
-    transition:.3s;
+/* EMPTY / LOADING */
+.loading,.empty{
+    min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;
+    border-radius:20px;border:1px dashed rgba(255,255,255,.08);color:#444;font-size:10px;letter-spacing:2px;padding:20px;
 }
 
-.magazine-btn:hover{
-    transform:translateY(-3px);
+/* IMAGE MODAL */
+.modal{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88);backdrop-filter:blur(18px);}
+.modal.active{display:flex;}
+.modal-box{width:100%;max-width:850px;max-height:90vh;overflow:hidden;border-radius:25px;border:1px solid rgba(255,23,68,.3);background:#08080a;box-shadow:0 0 80px rgba(255,23,68,.15);}
+.modal-image{width:100%;max-height:80vh;object-fit:contain;display:block;}
+.close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.65);color:white;cursor:pointer;font-size:20px;z-index:10;}
 
-    box-shadow:
-        0 0 40px rgba(255,23,68,.45);
-}
+/* FOOTER */
+footer{margin-top:20px;padding:40px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.06);color:#444;font-size:10px;}
+footer strong{color:var(--red);}
 
-/* =========================
-   EMPTY / LOADING
-========================= */
-
-.loading,
-.empty{
-    min-height:120px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:20px;
-
-    border:1px dashed rgba(255,255,255,.08);
-
-    color:#444;
-
-    font-size:10px;
-
-    letter-spacing:2px;
-}
-
-/* =========================
-   IMAGE MODAL
-========================= */
-
-.modal{
-    position:fixed;
-    inset:0;
-
-    z-index:3000;
-
-    display:none;
-
-    align-items:center;
-    justify-content:center;
-
-    padding:20px;
-
-    background:rgba(0,0,0,.88);
-
-    backdrop-filter:blur(18px);
-}
-
-.modal.active{
-    display:flex;
-}
-
-.modal-box{
-    width:100%;
-    max-width:850px;
-
-    max-height:90vh;
-
-    overflow:hidden;
-
-    border-radius:25px;
-
-    border:1px solid rgba(255,23,68,.3);
-
-    background:#08080a;
-
-    box-shadow:
-        0 0 80px rgba(255,23,68,.15);
-}
-
-.modal-image{
-    width:100%;
-    max-height:80vh;
-
-    object-fit:contain;
-
-    display:block;
-}
-
-.close{
-    position:absolute;
-
-    top:20px;
-    right:20px;
-
-    width:40px;
-    height:40px;
-
-    border-radius:50%;
-
-    border:1px solid rgba(255,255,255,.15);
-
-    background:rgba(0,0,0,.65);
-
-    color:white;
-
-    cursor:pointer;
-
-    font-size:20px;
-
-    z-index:10;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer{
-    margin-top:20px;
-
-    padding:40px 20px;
-
-    text-align:center;
-
-    border-top:1px solid rgba(255,255,255,.06);
-
-    color:#444;
-
-    font-size:10px;
-}
-
-footer strong{
-    color:var(--red);
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
+/* RESPONSIVE */
 @media(max-width:1000px){
-
-    .members-grid{
-        grid-template-columns:
-            repeat(2,1fr);
-    }
-
+    .members-grid{grid-template-columns:repeat(2,1fr);}
 }
-
 @media(max-width:850px){
-
-    .about-grid{
-        grid-template-columns:1fr;
-    }
-
-    .activities{
-        grid-template-columns:1fr;
-    }
-
-    .gallery{
-        grid-auto-rows:90px;
-    }
-
+    .about-grid{grid-template-columns:1fr;}
+    .activities{grid-template-columns:1fr;}
+    .gallery{grid-auto-rows:90px;}
 }
-
 @media(max-width:600px){
-
-    header{
-        padding:0 20px;
-    }
-
-    .nav a:not(.main-btn){
-        display:none;
-    }
-
-    .hero{
-        min-height:620px;
-        padding:130px 20px 70px;
-    }
-
-    .hero h1{
-        font-size:61px;
-        letter-spacing:-5px;
-    }
-
-    .hero-bottom{
-        flex-direction:column;
-        align-items:flex-start;
-        gap:20px;
-    }
-
-    .container{
-        width:92%;
-    }
-
-    .section{
-        padding:65px 0;
-    }
-
-    .section-title{
-        font-size:29px;
-    }
-
-    .section-number{
-        font-size:28px;
-    }
-
-    .about-card{
-        padding:28px;
-        min-height:390px;
-    }
-
-    .about-tags{
-        left:28px;
-        bottom:28px;
-    }
-
-    .members-grid{
-        grid-template-columns:
-            repeat(2,1fr);
-
-        gap:10px;
-    }
-
-    .member{
-        padding:11px;
-        min-height:245px;
-    }
-
-    .member-photo{
-        height:155px;
-    }
-
-    .member-name{
-        font-size:12px;
-    }
-
-    .member-position{
-        font-size:8px;
-    }
-
-    .gallery{
-        grid-template-columns:
-            repeat(2,1fr);
-
-        grid-auto-rows:145px;
-    }
-
-    .gallery-item,
-    .gallery-item:nth-child(n){
-        grid-column:span 1;
-        grid-row:span 1;
-    }
-
-    .gallery-item:first-child{
-        grid-column:span 2;
-    }
-
-    .magazine{
-        padding:32px 25px;
-    }
-
-    .magazine h2{
-        font-size:34px;
-    }
-
+    header{padding:0 20px;}
+    .nav a:not(.main-btn){display:none;}
+    .hero{min-height:620px;padding:130px 20px 70px;}
+    .hero h1{font-size:61px;letter-spacing:-5px;}
+    .hero-bottom{flex-direction:column;align-items:flex-start;gap:20px;}
+    .container{width:92%;}
+    .section{padding:65px 0;}
+    .section-title{font-size:29px;}
+    .section-number{font-size:28px;}
+    .about-card{padding:28px;min-height:390px;}
+    .about-tags{left:28px;bottom:28px;}
+    .members-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+    .member{padding:11px;min-height:245px;}
+    .member-photo{height:155px;}
+    .member-name{font-size:12px;}
+    .member-position{font-size:8px;}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:145px;}
+    .gallery-item,.gallery-item:nth-child(n){grid-column:span 1;grid-row:span 1;}
+    .gallery-item:first-child{grid-column:span 2;}
+    .magazine{padding:32px 25px;}
+    .magazine h2{font-size:34px;}
 }
-
 @media(max-width:380px){
-
-    .hero h1{
-        font-size:52px;
-    }
-
+    .hero h1{font-size:52px;}
 }
 </style>
 </head>
@@ -1213,200 +235,86 @@ footer strong{
 <body>
 
 <div class="bg-grid"></div>
-
 <div class="glow one"></div>
 <div class="glow two"></div>
 <div class="glow three"></div>
 
 
-<!-- =========================
-     HEADER
-========================= -->
-
+<!-- HEADER -->
 <header>
-
     <div class="brand">
-
-        <div class="logo">
-            S
-        </div>
-
-        <div class="brand-name">
-            SFI <span>GASCT</span>
-        </div>
-
+        <div class="logo">S</div>
+        <div class="brand-name">SFI <span>GASCT</span></div>
     </div>
 
-
     <nav class="nav">
-
-        <a href="#about">
-            About
-        </a>
-
-        <a href="#members">
-            Members
-        </a>
-
-        <a href="#activities">
-            Activities
-        </a>
-
-        <a href="#gallery">
-            Gallery
-        </a>
-
-        <a
-            href="index.html"
-            class="main-btn">
-
-            Main Website
-
-        </a>
-
+        <a href="#about">About</a>
+        <a href="#members">Members</a>
+        <a href="#activities">Activities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="index.html" class="main-btn">Main Website</a>
     </nav>
-
 </header>
 
 
-<!-- =========================
-     HERO
-========================= -->
-
+<!-- HERO -->
 <section class="hero">
-
     <div class="hero-content">
 
         <div class="hero-small">
-
             <span class="hero-line"></span>
-
             SFI UNIT
-
         </div>
 
-
         <h1>
-
-            <span class="outline">
-                CAMPUS
-            </span>
-
+            <span class="outline">CAMPUS</span>
             <br>
-
-            <span class="red">
-                VOICE.
-            </span>
-
+            <span class="red">VOICE.</span>
         </h1>
 
-
         <div class="hero-bottom">
-
             <p class="hero-description">
-
                 The official digital space of the
                 SFI unit — bringing together the
                 people, activities and moments
                 of our campus community.
-
             </p>
-
-
-            <div class="hero-number">
-                01 / UNIT
-            </div>
-
+            <div class="hero-number">01 / UNIT</div>
         </div>
 
     </div>
-
 </section>
 
 
 <main class="container">
 
-
-<!-- =========================
-     ABOUT
-========================= -->
-
-<section
-    class="section"
-    id="about">
+<!-- ABOUT -->
+<section class="section" id="about">
 
     <div class="section-head">
-
         <div>
-
-            <div class="section-label">
-                01 — ABOUT
-            </div>
-
-            <h2 class="section-title">
-                The Unit
-            </h2>
-
+            <div class="section-label">01 — ABOUT</div>
+            <h2 class="section-title">The Unit</h2>
         </div>
-
-        <div class="section-number">
-            01
-        </div>
-
+        <div class="section-number">01</div>
     </div>
-
 
     <div class="about-grid">
 
-
         <div class="about-card">
+            <h3 id="aboutTitle">SFI Unit</h3>
 
-            <h3 id="aboutTitle">
-                SFI Unit
-            </h3>
-
-
-            <p id="aboutText">
-
-                Unit information will appear here.
-                The Admin Panel can update the
-                official description, history and
-                other details without changing
-                this website code.
-
-            </p>
-
+            <p id="aboutText">Loading unit information...</p>
 
             <div class="about-tags">
-
-                <div class="tag">
-                    OFFICIAL UNIT
-                </div>
-
-                <div class="tag">
-                    CAMPUS
-                </div>
-
+                <div class="tag">OFFICIAL UNIT</div>
+                <div class="tag">CAMPUS</div>
             </div>
-
         </div>
-
 
         <div class="about-image">
-
-            <img
-                id="aboutImage"
-                src=""
-                alt="SFI Unit">
-
-            <div
-                class="about-placeholder"
-                id="aboutPlaceholder">
-
-                UNIT IMAGE
-
-            </div>
-
+            <img id="aboutImage" src="" alt="SFI Unit">
+            <div class="about-placeholder" id="aboutPlaceholder">UNIT IMAGE</div>
         </div>
 
     </div>
@@ -1414,743 +322,408 @@ footer strong{
 </section>
 
 
-<!-- =========================
-     MEMBERS
-========================= -->
-
-<section
-    class="section"
-    id="members">
+<!-- MEMBERS -->
+<section class="section" id="members">
 
     <div class="section-head">
-
         <div>
-
-            <div class="section-label">
-                02 — PEOPLE
-            </div>
-
-            <h2 class="section-title">
-                Unit Members
-            </h2>
-
+            <div class="section-label">02 — PEOPLE</div>
+            <h2 class="section-title">Unit Members</h2>
         </div>
-
-        <div class="section-number">
-            02
-        </div>
-
+        <div class="section-number">02</div>
     </div>
 
-
-    <div
-        class="members-grid"
-        id="membersGrid">
-
-        <div class="loading"
-             style="grid-column:1/-1">
-
-            LOADING FROM ADMIN
-
-        </div>
-
+    <div class="members-grid" id="membersGrid">
+        <div class="loading" style="grid-column:1/-1">LOADING FROM ADMIN</div>
     </div>
 
 </section>
 
 
-<!-- =========================
-     ACTIVITIES
-========================= -->
-
-<section
-    class="section"
-    id="activities">
+<!-- ACTIVITIES -->
+<section class="section" id="activities">
 
     <div class="section-head">
-
         <div>
-
-            <div class="section-label">
-                03 — CAMPUS
-            </div>
-
-            <h2 class="section-title">
-                Activities
-            </h2>
-
+            <div class="section-label">03 — CAMPUS</div>
+            <h2 class="section-title">Activities</h2>
         </div>
-
-        <div class="section-number">
-            03
-        </div>
-
+        <div class="section-number">03</div>
     </div>
 
-
-    <div
-        class="activities"
-        id="activitiesGrid">
-
-        <div class="loading"
-             style="grid-column:1/-1">
-
-            LOADING FROM ADMIN
-
-        </div>
-
+    <div class="activities" id="activitiesGrid">
+        <div class="loading" style="grid-column:1/-1">LOADING FROM ADMIN</div>
     </div>
 
 </section>
 
 
-<!-- =========================
-     GALLERY
-========================= -->
-
-<section
-    class="section"
-    id="gallery">
+<!-- GALLERY -->
+<section class="section" id="gallery">
 
     <div class="section-head">
-
         <div>
-
-            <div class="section-label">
-                04 — MOMENTS
-            </div>
-
-            <h2 class="section-title">
-                Gallery
-            </h2>
-
+            <div class="section-label">04 — MOMENTS</div>
+            <h2 class="section-title">Gallery</h2>
         </div>
-
-        <div class="section-number">
-            04
-        </div>
-
+        <div class="section-number">04</div>
     </div>
 
-
-    <div
-        class="gallery"
-        id="galleryGrid">
-
-        <div
-            class="loading"
-            style="grid-column:1/-1">
-
-            LOADING FROM ADMIN
-
-        </div>
-
+    <div class="gallery" id="galleryGrid">
+        <div class="loading" style="grid-column:1/-1">LOADING FROM ADMIN</div>
     </div>
 
 </section>
 
 
-<!-- =========================
-     MAGAZINE
-========================= -->
-
+<!-- MAGAZINE -->
 <section class="section">
 
     <div class="magazine">
 
-        <div class="magazine-label">
-            PUBLICATION
-        </div>
+        <div class="magazine-label">PUBLICATION</div>
 
-
-        <h2>
-            SFI Magazine
-        </h2>
-
+        <h2>SFI Magazine</h2>
 
         <p>
-
             Explore magazines, publications and
             digital editions published through
             the SFI unit.
-
         </p>
 
-
-        <!-- CHANGE THIS LINK LATER -->
-
-        <a
-            href="magazine.html"
-            class="magazine-btn">
-
-            EXPLORE MAGAZINE
-
-        </a>
+        <!-- CHANGE THIS LINK to your Magazine website address -->
+        <a href="magazine.html" class="magazine-btn">EXPLORE MAGAZINE</a>
 
     </div>
 
 </section>
 
-
 </main>
 
 
-<!-- =========================
-     IMAGE MODAL
-========================= -->
+<!-- IMAGE MODAL -->
+<div class="modal" id="imageModal">
 
-<div
-    class="modal"
-    id="imageModal">
-
-    <button
-        class="close"
-        onclick="closeImage()">
-
-        ×
-
-    </button>
-
+    <button class="close" id="closeImageBtn" type="button">×</button>
 
     <div class="modal-box">
-
-        <img
-            id="modalImage"
-            class="modal-image"
-            src=""
-            alt="Gallery Image">
-
+        <img id="modalImage" class="modal-image" src="" alt="Gallery Image">
     </div>
 
 </div>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
-
+<!-- FOOTER -->
 <footer>
-
     <strong>SFI GASCT</strong>
-
     · SFI Unit
-
     <br><br>
-
     Content managed through Admin Panel
-
 </footer>
 
 
 <script type="module">
 
-/*
-=========================================================
-                 FIREBASE SETUP
-=========================================================
-
-This website is prepared for ONE Firebase project.
-
-Architecture:
-
-ADMIN WEBSITE
-      ↓
-   FIREBASE
-      ↓
-SFI UNIT WEBSITE
-
-
-Recommended Firestore structure:
-
-sfi_unit
-│
-├── about
-├── members
-├── activities
-└── gallery
-
-
-ABOUT
-
-{
-    title: "SFI Unit",
-    description: "...",
-    imageURL: "..."
-}
-
-
-MEMBERS
-
-{
-    name: "...",
-    position: "...",
-    photoURL: "...",
-    order: 1
-}
-
-
-ACTIVITIES
-
-{
-    title: "...",
-    description: "...",
-    date: "..."
-}
-
-
-GALLERY
-
-{
-    title: "...",
-    imageURL: "...",
-    date: "..."
-}
-
-=========================================================
-*/
-
-
-/*
-=========================================================
-FIREBASE IMPORTS
-
-When Firebase project is ready, uncomment:
-
-import {
-    initializeApp
-} from
-"https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
     getFirestore,
     collection,
-    doc,
-    getDoc,
-    getDocs,
-    query,
-    orderBy
-} from
-"https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+    getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js";
 
-import {
-    getStorage
-} from
-"https://www.gstatic.com/firebasejs/12.0.0/firebase-storage.js";
 
+/* =====================================================
+   FIREBASE (same project as the Admin site)
+===================================================== */
 
 const firebaseConfig = {
-
-    apiKey: "YOUR_API_KEY",
-
-    authDomain:
-        "YOUR_PROJECT.firebaseapp.com",
-
-    projectId:
-        "YOUR_PROJECT_ID",
-
-    storageBucket:
-        "YOUR_PROJECT.firebasestorage.app",
-
-    messagingSenderId:
-        "YOUR_SENDER_ID",
-
-    appId:
-        "YOUR_APP_ID"
-
+    apiKey: "AIzaSyDQdds-_wrmzMn244auQ0sDcW7e6nI-ck0",
+    authDomain: "sfi-gasct.firebaseapp.com",
+    projectId: "sfi-gasct",
+    storageBucket: "sfi-gasct.firebasestorage.app",
+    messagingSenderId: "650993054573",
+    appId: "1:650993054573:web:d255e11deb46f453856064"
 };
 
+const app = initializeApp(firebaseConfig);
 
-const app =
-    initializeApp(firebaseConfig);
-
-const db =
-    getFirestore(app);
-
-const storage =
-    getStorage(app);
-
-=========================================================
-*/
+/* Firestore Lite (plain HTTPS) + database ID "default" */
+const db = getFirestore(app, "default");
 
 
-/* =========================
-   ABOUT
-========================= */
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function esc(value){
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function safeURL(url){
+    const value = String(url ?? "").trim();
+    return /^https?:\/\//i.test(value) ? value : "";
+}
+
+function createdTime(item){
+    return item.createdAt?.seconds || 0;
+}
+
+function formatDate(value){
+    if(!value) return "";
+    const d = new Date(value + "T00:00:00");
+    if(isNaN(d)) return String(value).toUpperCase();
+    return d.toLocaleDateString("en-GB", {
+        day:"2-digit", month:"short", year:"numeric"
+    }).toUpperCase();
+}
+
+async function getAll(name){
+    const snapshot = await getDocs(collection(db, name));
+    return snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+function showError(box, error){
+    box.innerHTML = `
+        <div class="empty" style="grid-column:1/-1">
+            UNABLE TO LOAD<br>${esc(error.code || error.message)}
+        </div>`;
+}
+
+
+/* =====================================================
+   ABOUT  (collection: sfi_unit_about, newest entry)
+===================================================== */
 
 async function loadAbout(){
 
-    /*
-    Admin data:
+    try{
+        const list = await getAll("sfi_unit_about");
 
-    sfi_unit/about
-
-    Example:
-
-    const snap =
-        await getDoc(
-            doc(db,"sfi_unit","about")
-        );
-
-    if(snap.exists()){
-
-        const data = snap.data();
-
-        document.getElementById(
-            "aboutTitle"
-        ).textContent =
-            data.title || "SFI Unit";
-
-        document.getElementById(
-            "aboutText"
-        ).textContent =
-            data.description || "";
-
-        if(data.imageURL){
-
-            const image =
-                document.getElementById(
-                    "aboutImage"
-                );
-
-            image.src = data.imageURL;
-            image.style.display = "block";
-
-            document.getElementById(
-                "aboutPlaceholder"
-            ).style.display = "none";
-
+        if(!list.length){
+            document.getElementById("aboutText").textContent =
+                "Unit information has not been added yet.";
+            return;
         }
 
-    }
-    */
+        list.sort((a, b) => createdTime(b) - createdTime(a));
 
+        const data = list[0];
+
+        document.getElementById("aboutTitle").textContent = data.title || "SFI Unit";
+        document.getElementById("aboutText").textContent = data.content || "";
+
+        const imageURL = safeURL(data.imageURL);
+
+        if(imageURL){
+            const image = document.getElementById("aboutImage");
+            image.src = imageURL;
+            image.style.display = "block";
+            document.getElementById("aboutPlaceholder").style.display = "none";
+        }
+    }
+
+    catch(error){
+        console.error("ABOUT LOAD ERROR:", error);
+        document.getElementById("aboutText").textContent =
+            "Unable to load unit information right now.";
+    }
 }
 
 
-/* =========================
-   MEMBERS
-========================= */
+/* =====================================================
+   MEMBERS  (collection: sfi_unit_members)
+===================================================== */
 
 async function loadMembers(){
 
-    const box =
-        document.getElementById(
-            "membersGrid"
-        );
+    const box = document.getElementById("membersGrid");
 
+    try{
+        const list = await getAll("sfi_unit_members");
 
-    /*
-    Firebase example:
+        if(!list.length){
+            box.innerHTML = `<div class="empty" style="grid-column:1/-1">No members have been added yet.</div>`;
+            return;
+        }
 
-    const snap =
-        await getDocs(
-            collection(
-                db,
-                "sfi_unit/members"
-            )
-        );
+        list.sort((a, b) => {
+            const ao = a.order === "" || a.order == null ? 9999 : Number(a.order);
+            const bo = b.order === "" || b.order == null ? 9999 : Number(b.order);
+            if(ao !== bo) return ao - bo;
+            return createdTime(a) - createdTime(b);
+        });
 
-    let html = "";
+        box.innerHTML = list.map(m => {
 
-    snap.forEach(doc => {
+            const photo = safeURL(m.imageURL);
 
-        const data = doc.data();
-
-        html += `
-
-        <div class="member">
-
-            <div class="member-photo">
-
-                <img
-                    src="${data.photoURL || ''}"
-                    style="${data.photoURL ? 'display:block' : 'display:none'}">
-
-                ${
-                    data.photoURL
-                    ? ""
-                    : `
-                    <div class="photo-placeholder">
-                        PHOTO
-                    </div>
-                    `
-                }
-
-            </div>
-
-            <div class="member-info">
-
-                <div class="member-name">
-                    ${data.name || ""}
+            return `
+            <div class="member">
+                <div class="member-photo">
+                    ${
+                        photo
+                        ? `<img src="${esc(photo)}" alt="${esc(m.name)}" loading="lazy">`
+                        : `<div class="photo-placeholder">PHOTO</div>`
+                    }
                 </div>
-
-                <div class="member-position">
-                    ${data.position || ""}
+                <div class="member-info">
+                    <div class="member-name">${esc(m.name)}</div>
+                    <div class="member-position">${esc(m.position)}</div>
+                    ${m.course ? `<div class="member-course">${esc(m.course)}</div>` : ""}
                 </div>
+            </div>`;
 
-            </div>
+        }).join("");
+    }
 
-        </div>
-
-        `;
-
-    });
-
-    box.innerHTML =
-        html ||
-        '<div class="empty" style="grid-column:1/-1">No members added yet.</div>';
-    */
-
-    await smallDelay();
-
-    box.innerHTML = `
-        <div
-            class="empty"
-            style="grid-column:1/-1">
-
-            No members have been added yet.
-
-        </div>
-    `;
-
+    catch(error){
+        console.error("MEMBERS LOAD ERROR:", error);
+        showError(box, error);
+    }
 }
 
 
-/* =========================
-   ACTIVITIES
-========================= */
+/* =====================================================
+   ACTIVITIES  (collection: sfi_unit_activities)
+===================================================== */
 
 async function loadActivities(){
 
-    const box =
-        document.getElementById(
-            "activitiesGrid"
-        );
+    const box = document.getElementById("activitiesGrid");
 
+    try{
+        const list = await getAll("sfi_unit_activities");
 
-    /*
-    Firebase example:
+        if(!list.length){
+            box.innerHTML = `<div class="empty" style="grid-column:1/-1">No activities have been added yet.</div>`;
+            return;
+        }
 
-    const snap =
-        await getDocs(
-            collection(
-                db,
-                "sfi_unit/activities"
-            )
-        );
+        list.sort((a, b) => {
+            const d = String(b.date || "").localeCompare(String(a.date || ""));
+            return d !== 0 ? d : createdTime(b) - createdTime(a);
+        });
 
-    let html = "";
-    let number = 1;
+        box.innerHTML = list.map((a, index) => {
 
-    snap.forEach(doc => {
+            const link = safeURL(a.linkURL);
 
-        const data = doc.data();
+            return `
+            <div class="activity">
+                <div class="activity-date">${esc(formatDate(a.date))}</div>
+                <h3>${esc(a.title)}</h3>
+                <p>${esc(a.description)}</p>
+                ${
+                    link
+                    ? `<a class="activity-link" href="${esc(link)}" target="_blank" rel="noopener">MORE INFO →</a>`
+                    : ""
+                }
+                <div class="activity-number">${String(index + 1).padStart(2, "0")}</div>
+            </div>`;
 
-        html += `
+        }).join("");
+    }
 
-        <div class="activity">
-
-            <div class="activity-date">
-                ${data.date || ""}
-            </div>
-
-            <h3>
-                ${data.title || ""}
-            </h3>
-
-            <p>
-                ${data.description || ""}
-            </p>
-
-            <div class="activity-number">
-                ${String(number).padStart(2,"0")}
-            </div>
-
-        </div>
-
-        `;
-
-        number++;
-
-    });
-
-    box.innerHTML =
-        html ||
-        '<div class="empty" style="grid-column:1/-1">No activities added yet.</div>';
-    */
-
-    await smallDelay();
-
-    box.innerHTML = `
-        <div
-            class="empty"
-            style="grid-column:1/-1">
-
-            No activities have been added yet.
-
-        </div>
-    `;
-
+    catch(error){
+        console.error("ACTIVITIES LOAD ERROR:", error);
+        showError(box, error);
+    }
 }
 
 
-/* =========================
-   GALLERY
-========================= */
+/* =====================================================
+   GALLERY  (collection: sfi_unit_gallery)
+===================================================== */
 
 async function loadGallery(){
 
-    const box =
-        document.getElementById(
-            "galleryGrid"
-        );
+    const box = document.getElementById("galleryGrid");
 
+    try{
+        const list = (await getAll("sfi_unit_gallery"))
+            .filter(g => safeURL(g.imageURL));
 
-    /*
-    Firebase example:
+        if(!list.length){
+            box.innerHTML = `<div class="empty" style="grid-column:1/-1">No gallery images have been added yet.</div>`;
+            return;
+        }
 
-    const snap =
-        await getDocs(
-            collection(
-                db,
-                "sfi_unit/gallery"
-            )
-        );
+        list.sort((a, b) => {
+            const d = String(b.date || "").localeCompare(String(a.date || ""));
+            return d !== 0 ? d : createdTime(b) - createdTime(a);
+        });
 
-    let html = "";
+        box.innerHTML = "";
 
-    snap.forEach(doc => {
+        list.forEach(g => {
 
-        const data = doc.data();
+            const item = document.createElement("div");
+            item.className = "gallery-item";
 
-        html += `
+            item.innerHTML = `
+                <img src="${esc(safeURL(g.imageURL))}"
+                     alt="${esc(g.title || g.caption || "Gallery")}"
+                     loading="lazy">`;
 
-        <div
-            class="gallery-item"
-            onclick="openImage('${data.imageURL}')">
+            item.addEventListener("click", () => openImage(safeURL(g.imageURL)));
 
-            <img
-                src="${data.imageURL}"
-                style="display:block"
-                alt="${data.title || 'Gallery'}">
+            box.appendChild(item);
 
-        </div>
+        });
+    }
 
-        `;
-
-    });
-
-    box.innerHTML =
-        html ||
-        '<div class="empty" style="grid-column:1/-1">No gallery images added yet.</div>';
-    */
-
-    await smallDelay();
-
-    box.innerHTML = `
-        <div
-            class="empty"
-            style="grid-column:1/-1">
-
-            No gallery images have been added yet.
-
-        </div>
-    `;
-
+    catch(error){
+        console.error("GALLERY LOAD ERROR:", error);
+        showError(box, error);
+    }
 }
 
 
-/* =========================
+/* =====================================================
    IMAGE MODAL
-========================= */
+===================================================== */
+
+const imageModal = document.getElementById("imageModal");
 
 function openImage(url){
-
-    const modal =
-        document.getElementById(
-            "imageModal"
-        );
-
-    const image =
-        document.getElementById(
-            "modalImage"
-        );
-
-    image.src = url;
-
-    modal.classList.add("active");
-
+    document.getElementById("modalImage").src = url;
+    imageModal.classList.add("active");
 }
-
 
 function closeImage(){
-
-    document
-        .getElementById("imageModal")
-        .classList.remove("active");
-
+    imageModal.classList.remove("active");
 }
 
+document.getElementById("closeImageBtn").addEventListener("click", closeImage);
 
-document
-    .getElementById("imageModal")
-    .addEventListener(
-        "click",
-        function(e){
+imageModal.addEventListener("click", (e) => {
+    if(e.target === imageModal) closeImage();
+});
 
-            if(e.target === this){
-
-                closeImage();
-
-            }
-
-        }
-    );
+document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape") closeImage();
+});
 
 
-/* =========================
-   ESC KEY
-========================= */
+/* =====================================================
+   LOAD (and refresh every 60 seconds)
+===================================================== */
 
-document.addEventListener(
-    "keydown",
-    function(e){
-
-        if(e.key === "Escape"){
-
-            closeImage();
-
-        }
-
-    }
-);
-
-
-/* =========================
-   TEMP
-========================= */
-
-function smallDelay(){
-
-    return new Promise(
-        resolve =>
-            setTimeout(resolve,250)
-    );
-
+function loadAll(){
+    loadAbout();
+    loadMembers();
+    loadActivities();
+    loadGallery();
 }
 
+loadAll();
 
-/* =========================
-   LOAD
-========================= */
-
-loadAbout();
-
-loadMembers();
-
-loadActivities();
-
-loadGallery();
+setInterval(loadAll, 60000);
 
 </script>
 
